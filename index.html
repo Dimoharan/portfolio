@@ -337,7 +337,10 @@ footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
   .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:10px}
   .nav-links.open{display:flex}
   .menu-btn{display:block}
-  nav .btn-primary{display:none}
+  nav .btn-primary{display:inline-flex;white-space:nowrap;margin-left:auto;padding:8px 13px;font-size:13px}
+  nav{gap:8px;padding:8px 10px 8px 14px}
+  nav .logo{font-size:clamp(13px,3.8vw,18px);gap:5px}
+  nav .menu-btn{padding:6px}
   section{padding:80px 0}
   .proj,.proj.wide{grid-column:span 12}
   .skills,.awards,.edu{grid-template-columns:1fr}
@@ -364,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </div>
-  <a href="Dimoharan_Pragash_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV ↓</a>
+  <a href="Dimoharan_Pragash_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">View CV</a>
   <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
 </nav>
 
@@ -378,7 +381,6 @@ footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
       <p class="lead">Final-year Computer Engineering undergraduate at Asia Pacific University. I turn sensors, microcontrollers, cloud data and computer vision into systems that work in the real world — from smart farms to retinal disease detection.</p>
       <div class="hero-ctas">
         <a href="#projects" class="btn btn-primary">View my work →</a>
-        <a href="Dimoharan_Pragash_CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download CV ↓</a>
         <a href="#contact" class="btn btn-ghost">Get in touch</a>
       </div>
       <div class="socials" id="heroSocials"></div>
