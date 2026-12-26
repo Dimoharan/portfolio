@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dimoharan Pragash — Embedded Systems &amp; IoT Engineer</title>
+<meta name="description" content="Portfolio of Dimoharan Pragash — final-year Computer Engineering undergraduate building embedded, IoT and machine-vision systems. Available March 2027.">
+<meta property="og:title" content="Dimoharan Pragash — Embedded Systems, IoT & Machine Vision">
+<meta property="og:description" content="Final-year Computer Engineering undergraduate. IoT internship at Averis, 2× competition awards, ESP32 / Firebase / PyTorch projects.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090b; --bg2:#0c1013; --panel:#10151a; --panel2:#141b21;
+  --line:#1e2830; --line2:#2a3742;
+  --text:#e8eef2; --muted:#8a99a6; --dim:#5b6a76;
+  --lime:#c8ff3d; --cyan:#3de0ff; --amber:#ffb23d; --rose:#ff5d7a;
+  --radius:18px;
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--lime);color:#000}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.mono{font-family:var(--mono)}
+
+/* grain + grid backdrop */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.28;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%)}
+main,header,footer{position:relative;z-index:1}
+
+/* cursor glow */
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(200,255,61,.07),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+
+/* NAV */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,94vw);
+  display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 20px;
+  background:rgba(12,16,19,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:999px;transition:border-color .3s}
+nav.scrolled{border-color:var(--line2)}
+.logo{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.nav-links{display:flex;gap:4px}
+.nav-links a{font-size:14px;color:var(--muted);padding:8px 14px;border-radius:999px;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--panel2)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:11px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:.25s;font-family:var(--body)}
+.btn-primary{background:var(--lime);color:#0a0d00}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(200,255,61,.55)}
+.btn-ghost{border-color:var(--line2);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font-size:22px;cursor:pointer;padding:6px 10px}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding-top:120px;padding-bottom:60px}
+#mesh{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.75}
+.eyebrow{font-family:var(--mono);font-size:12.5px;color:var(--lime);letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid rgba(200,255,61,.25);border-radius:999px;background:rgba(200,255,61,.05)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;animation:pulse 1.6s infinite}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(46px,7.2vw,96px);line-height:.95;letter-spacing:-.045em;margin:26px 0 22px}
+h1 .outline{-webkit-text-stroke:1.5px var(--text);color:transparent}
+.role{font-family:var(--display);font-size:clamp(20px,2.3vw,28px);color:var(--muted);font-weight:500;min-height:1.4em}
+.role b{color:var(--text);font-weight:600}
+.caret{display:inline-block;width:3px;height:1em;background:var(--lime);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--muted);max-width:560px;margin:22px 0 34px;font-size:17px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.socials a{height:54px;padding:0 20px 0 16px;border-radius:999px;gap:10px;font-family:var(--display);font-weight:600;font-size:15px;border:1px solid rgba(200,255,61,.45);display:inline-flex;align-items:center;color:var(--lime);transition:.25s;background:rgba(200,255,61,.06);box-shadow:0 0 18px rgba(200,255,61,.25),inset 0 0 12px rgba(200,255,61,.08);animation:iconGlow 2.8s ease-in-out infinite}
+.socials a:nth-child(2){animation-delay:-.7s}.socials a:nth-child(3){animation-delay:-1.4s}.socials a:nth-child(4){animation-delay:-2.1s}
+@keyframes iconGlow{50%{box-shadow:0 0 30px rgba(200,255,61,.45),inset 0 0 14px rgba(200,255,61,.15)}}
+.socials a:hover{color:#000;background:var(--lime);border-color:var(--lime);transform:translateY(-4px) scale(1.08);box-shadow:0 0 40px rgba(200,255,61,.7)}
+.socials svg{width:24px;height:24px;flex:none;filter:drop-shadow(0 0 6px rgba(200,255,61,.7))}
+.socials a:hover svg{filter:none}
+
+/* Game board */
+.board{background:linear-gradient(160deg,#121a20,#0b0f12);border:1px solid var(--line2);border-radius:24px;padding:18px;position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.04);transform-style:preserve-3d;transition:transform .2s ease-out;user-select:none;-webkit-user-select:none}
+.board::before{content:"";position:absolute;inset:7px;border-radius:19px;border:1px dashed #1f2a32;pointer-events:none}
+.pins{position:absolute;left:28px;right:28px;height:6px;display:flex;justify-content:space-between}
+.pins.t{top:-4px}.pins.b{bottom:-4px}
+.pins i{width:8px;height:6px;background:#c9a24a;border-radius:1px;opacity:.75}
+.b-head{display:flex;justify-content:space-between;align-items:center;margin:4px 6px 12px}
+.b-title{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.b-title b{color:var(--text);font-weight:500}
+.leds{display:flex;gap:7px;align-items:center;font-family:var(--mono);font-size:10px;color:var(--dim)}
+.leds i{width:7px;height:7px;border-radius:50%;background:#26323b;display:inline-block}
+.leds i.on{background:var(--lime);box-shadow:0 0 8px var(--lime)}
+.leds i.tx{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.screen{position:relative;border-radius:14px;overflow:hidden;background:#06080a;border:1px solid #1b242b;touch-action:none}
+.screen canvas{display:block;width:100%;aspect-ratio:1/1}
+.hud{display:flex;justify-content:space-between;align-items:center;margin:12px 6px 0;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.seg{font-family:var(--mono);font-size:22px;color:var(--lime);text-shadow:0 0 10px rgba(200,255,61,.5);letter-spacing:.08em;line-height:1}
+.seg.hi{color:var(--amber);text-shadow:0 0 10px rgba(255,178,61,.45)}
+.hud .lbl{display:block;font-size:9.5px;letter-spacing:.14em;margin-bottom:4px}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:radial-gradient(circle,rgba(6,8,10,.72) 30%,rgba(6,8,10,.35));transition:opacity .3s;padding:20px}
+.overlay.hide{opacity:0;pointer-events:none}
+.overlay h3{font-family:var(--display);font-size:30px;letter-spacing:-.03em;line-height:1}
+.overlay h3 span{color:var(--lime)}
+.overlay p{font-family:var(--mono);font-size:11.5px;color:var(--muted);max-width:260px}
+.overlay .btn{padding:10px 20px}
+.kbd{display:inline-block;font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text);margin:0 1px}
+.dpad{display:none;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,40px);gap:6px;justify-content:center;margin-top:12px}
+.dpad button{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;color:var(--text);font-size:16px;cursor:pointer}
+.dpad button:active{background:var(--lime);color:#000}
+.dpad .u{grid-column:2}.dpad .l{grid-column:1;grid-row:2}.dpad .d{grid-column:2;grid-row:2}.dpad .r{grid-column:3;grid-row:2}
+@media (hover:none){.dpad{display:grid}}
+.toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(255,178,61,.15);color:var(--amber);opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+.float-chip{position:absolute;font-family:var(--mono);font-size:11.5px;padding:8px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line2);box-shadow:0 20px 40px -15px #000;animation:float 5s ease-in-out infinite;white-space:nowrap;z-index:2}
+.float-chip.a{top:-18px;right:24px;color:var(--cyan)}
+.float-chip.b{bottom:-46px;left:-10px;color:var(--amber);animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-8px)}}
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:scroll 40s linear infinite}
+.marquee span{font-family:var(--display);font-size:22px;font-weight:500;color:var(--dim);display:flex;align-items:center;gap:48px;white-space:nowrap}
+.marquee span::after{content:"✦";color:var(--lime);font-size:14px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:120px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sec-label{font-family:var(--mono);font-size:12.5px;color:var(--lime);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.sec-label::before{content:"// "}
+h2{font-family:var(--display);font-size:clamp(34px,4.6vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+h2 em{font-style:normal;color:var(--muted)}
+.sec-head p{color:var(--muted);max-width:420px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ABOUT bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.card:hover{border-color:var(--line2)}
+.b-intro{grid-column:span 4;grid-row:span 2}
+.b-intro h3{font-family:var(--display);font-size:28px;line-height:1.2;letter-spacing:-.02em;font-weight:500;margin-bottom:18px}
+.b-intro h3 span{color:var(--lime)}
+.b-intro p{color:var(--muted);margin-bottom:14px}
+.b-stat{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+.b-stat .n{font-family:var(--display);font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.b-stat .n sup{font-size:24px;color:var(--lime)}
+.b-stat .l{color:var(--muted);font-size:14px}
+.b-avail{grid-column:span 3;background:linear-gradient(135deg,rgba(200,255,61,.12),rgba(61,224,255,.06));border-color:rgba(200,255,61,.25)}
+.b-avail .tag{font-family:var(--mono);font-size:11px;color:var(--lime);letter-spacing:.1em}
+.b-avail h4{font-family:var(--display);font-size:24px;margin:10px 0 8px;letter-spacing:-.02em}
+.b-avail p{color:var(--muted);font-size:14.5px}
+.b-loc{grid-column:span 3;display:flex;gap:20px;align-items:center}
+.b-loc .clock{font-family:var(--display);font-size:44px;font-weight:600;letter-spacing:-.03em}
+.b-loc .meta{color:var(--muted);font-size:14px}
+.b-loc .meta b{color:var(--text);display:block;font-weight:600}
+.focus-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:var(--bg2)}
+
+/* EXPERIENCE */
+.xp{display:grid;grid-template-columns:320px 1fr;gap:40px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:40px}
+.xp-side .co{font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.03em}
+.xp-side .pos{color:var(--lime);font-family:var(--mono);font-size:13px;margin:8px 0 18px}
+.xp-side .when{color:var(--muted);font-size:14px}
+.xp-side .metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.xp-side .m{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.xp-side .m b{font-family:var(--display);font-size:24px;display:block}
+.xp-side .m span{font-size:12px;color:var(--muted)}
+.xp-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.xp-list li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px;border-radius:14px;transition:background .25s}
+.xp-list li:hover{background:var(--bg2)}
+.xp-list .ico{width:44px;height:44px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);display:grid;place-items:center;color:var(--lime)}
+.xp-list .ico svg{width:20px;height:20px}
+.xp-list h5{font-family:var(--display);font-size:17px;font-weight:600;margin-bottom:3px}
+.xp-list p{color:var(--muted);font-size:14.5px}
+
+/* PROJECTS */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font-family:var(--mono);font-size:12.5px;padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--text)}
+.filters button.on{background:var(--text);color:#000;border-color:var(--text)}
+.projects{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.proj{grid-column:span 4;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .3s,opacity .4s}
+.proj.wide{grid-column:span 6}
+.proj.feature{grid-column:span 12;flex-direction:row}
+.proj:hover{transform:translateY(-6px);border-color:var(--line2)}
+.proj.hide{display:none}
+.proj-vis{position:relative;aspect-ratio:16/10;background:var(--bg2);overflow:hidden;border-bottom:1px solid var(--line)}
+.proj.feature .proj-vis{flex:1.2;display:flex;align-items:center;aspect-ratio:auto;min-height:380px;border-bottom:0;border-right:1px solid var(--line)}
+.proj-vis svg{width:100%;height:100%;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .proj-vis svg{transform:scale(1.04)}
+.proj-vis .badge{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(7,9,11,.8);border:1px solid var(--line2);backdrop-filter:blur(6px)}
+.proj-vis .badge.award{left:auto;right:14px;color:var(--amber);border-color:rgba(255,178,61,.4)}
+.proj-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.proj.feature .proj-body{flex:1;padding:40px;justify-content:center}
+.proj-cat{font-family:var(--mono);font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+.proj h3{font-family:var(--display);font-size:22px;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.2}
+.proj.feature h3{font-size:34px}
+.proj p{color:var(--muted);font-size:14.5px;flex:1}
+.proj .kpis{display:flex;gap:22px;margin:20px 0 4px}
+.proj .kpis div b{font-family:var(--display);font-size:24px;display:block;color:var(--text)}
+.proj .kpis div span{font-size:12px;color:var(--dim)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tags span{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:6px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.proj-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.proj-foot .links{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.proj-foot .links a:hover{color:var(--lime)}
+.arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:.3s}
+.proj:hover .arrow{background:var(--lime);border-color:var(--lime);color:#000;transform:rotate(-45deg)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(3,5,6,.75);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{width:min(880px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:24px;animation:pop .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.modal-vis{aspect-ratio:21/9;background:var(--bg2);border-bottom:1px solid var(--line);position:relative}
+.modal-vis svg{width:100%;height:100%}
+.modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(7,9,11,.85);border:1px solid var(--line2);color:var(--text);cursor:pointer;font-size:18px}
+.modal-in{padding:34px}
+.modal-in h3{font-family:var(--display);font-size:32px;letter-spacing:-.03em;line-height:1.1;margin:8px 0 14px}
+.modal-in .sum{color:var(--muted);font-size:16px}
+.modal-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;margin-top:28px}
+.modal-in h4{font-family:var(--mono);font-size:12px;color:var(--lime);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.modal-in ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.modal-in li{color:var(--muted);font-size:14.5px;padding-left:20px;position:relative}
+.modal-in li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--lime)}
+.spec{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.spec div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line2);font-size:13.5px}
+.spec div:last-child{border:0}
+.spec span{color:var(--dim)}
+.modal-actions{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px}
+.sk-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.sk-h h3{font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.sk-h .n{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.meter{margin-bottom:16px}
+.meter .top{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.meter .top span:last-child{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.meter .track{height:6px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.meter .fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--lime),var(--cyan));transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tool{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px 14px;transition:.25s}
+.tool:hover{border-color:var(--lime);transform:translateY(-3px)}
+.tool b{font-family:var(--display);font-size:15px;font-weight:600;display:block}
+.tool span{font-size:12px;color:var(--dim)}
+.sk.wide{grid-column:span 2}
+.stack-row{display:flex;flex-wrap:wrap;gap:10px}
+.stack-row .chip{font-size:13px;padding:9px 16px;transition:.2s}
+.stack-row .chip:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* AWARDS */
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.award{display:block;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px;position:relative;overflow:hidden}
+.award .medal{position:absolute;right:-30px;top:-30px;width:170px;height:170px;border-radius:50%;opacity:.15;filter:blur(2px)}
+.award .place{font-family:var(--display);font-size:64px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.award .ev{font-family:var(--mono);font-size:12px;color:var(--muted);margin:12px 0 18px;text-transform:uppercase;letter-spacing:.08em}
+.award h4{font-family:var(--display);font-size:20px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.award p{color:var(--muted);font-size:14.5px}
+.award:hover{transform:translateY(-6px);border-color:rgba(200,255,61,.5);box-shadow:0 20px 50px -20px rgba(200,255,61,.35)}
+.award .more{display:inline-flex;align-items:center;margin-top:20px;font-size:13.5px;font-weight:600;color:var(--lime);gap:8px;padding:9px 16px;border:1px solid rgba(200,255,61,.35);border-radius:999px;transition:.25s}
+.award:hover .more{background:var(--lime);color:#000}
+.awards-cta{display:flex;justify-content:center;margin-top:26px}
+.awards-cta a{padding:15px 26px;font-size:15px}
+
+/* EDU */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.edu .card h4{font-family:var(--display);font-size:20px;margin:6px 0 4px;letter-spacing:-.01em}
+.edu .card .s{color:var(--muted);font-size:14.5px}
+.edu .gpa{display:flex;align-items:baseline;gap:6px;margin-top:18px}
+.edu .gpa b{font-family:var(--display);font-size:38px;letter-spacing:-.03em}
+.edu .gpa span{color:var(--dim);font-size:13px;font-family:var(--mono)}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;transition:.3s}
+.svc:hover{border-color:var(--lime);transform:translateY(-5px)}
+.svc .ic{width:48px;height:48px;border-radius:14px;background:rgba(200,255,61,.1);color:var(--lime);display:grid;place-items:center;margin-bottom:20px}
+.svc .ic svg{width:22px;height:22px}
+.svc h4{font-family:var(--display);font-size:19px;letter-spacing:-.01em;margin-bottom:8px}
+.svc p{color:var(--muted);font-size:14px;flex:1}
+.svc .price{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.svc .price b{font-family:var(--display);font-size:20px}
+.svc .price small{font-size:12px;color:var(--dim);display:block;font-weight:400;font-family:var(--body)}
+.svc .price a{font-size:13px;color:var(--lime)}
+
+/* CONTACT */
+.contact{background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:60px;display:grid;grid-template-columns:1.1fr 1fr;gap:60px;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;width:600px;height:600px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,61,.13),transparent 60%)}
+.contact h2{font-size:clamp(38px,5vw,64px)}
+.contact h2 span{color:var(--lime)}
+.c-lines{margin-top:34px;display:flex;flex-direction:column;gap:6px}
+.c-line{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);transition:.25s}
+.c-line:hover{border-color:var(--lime)}
+.c-line .l{font-family:var(--mono);font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.c-line .v{font-size:15px}
+form{display:flex;flex-direction:column;gap:12px;position:relative}
+form label{font-family:var(--mono);font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;color:var(--text);font-family:var(--body);font-size:15px;outline:none;transition:border-color .2s;margin-top:6px}
+input:focus,textarea:focus,select:focus{border-color:var(--lime)}
+textarea{min-height:120px;resize:vertical}
+.form-note{font-size:13px;color:var(--muted);min-height:20px}
+.form-note.ok{color:var(--lime)}
+
+footer{border-top:1px solid var(--line);padding:40px 0;margin-top:40px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--dim);font-size:13px}
+.big-name{margin-top:70px;text-align:center;user-select:none;font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:.86;padding-bottom:20px;font-size:clamp(58px,13.2vw,196px)}
+.big-name span{display:block;-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity 1.4s}
+.big-name .l1{background-image:linear-gradient(180deg,#e8eef2 0%,#8a99a6 35%,rgba(42,55,66,.35) 85%,transparent 100%)}
+.big-name .l2{background-image:linear-gradient(180deg,transparent 0%,rgba(42,55,66,.35) 15%,#8a99a6 65%,#e8eef2 100%);margin-top:-.02em}
+.big-name:not(.in) .l1{transform:translateY(-30px);opacity:0}
+.big-name:not(.in) .l2{transform:translateY(30px);opacity:0}
+.big-name.in .l2{transition-delay:.15s}
+.big-name .l1,.big-name .l2{background-size:100% 100%}
+
+/* responsive */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr;padding-top:140px}
+  .board{max-width:480px}
+  .b-intro,.b-avail,.b-loc{grid-column:span 6}
+  .b-stat{grid-column:span 3}
+  .xp{grid-template-columns:1fr}
+  .proj,.proj.wide{grid-column:span 6}
+  .proj.feature{flex-direction:column}
+  .proj.feature .proj-vis{min-height:260px;border-right:0;border-bottom:1px solid var(--line)}
+  .services{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:1fr;padding:36px}
+  .modal-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:20px;padding:10px}
+  .nav-links.open{display:flex}
+  .menu-btn{display:block}
+  nav .btn-primary{display:none}
+  section{padding:80px 0}
+  .proj,.proj.wide{grid-column:span 12}
+  .skills,.awards,.edu{grid-template-columns:1fr}
+  .sk.wide{grid-column:span 1}
+  .services{grid-template-columns:1fr}
+  .tool-grid{grid-template-columns:1fr 1fr}
+  .b-stat{grid-column:span 6}
+  .proj.feature .proj-body{padding:24px}
+  .float-chip.b{left:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="glow"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="nav">
+  <a href="#top" class="logo"><span class="dot"></span>Dimoharan<span style="color:var(--dim)">.dev</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="Dimoharan_Pragash_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV ↓</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+</nav>
+
+<header id="top" style="position:relative">
+  <canvas id="mesh"></canvas>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow"><i></i>Open to full-time roles · March 2027</span>
+      <h1>Dimoharan<br><span class="outline">Pragash</span></h1>
+      <div class="role">I build <b id="typed"></b><span class="caret"></span></div>
+      <p class="lead">Final-year Computer Engineering undergraduate at Asia Pacific University. I turn sensors, microcontrollers, cloud data and computer vision into systems that work in the real world — from smart farms to retinal disease detection.</p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary">View my work →</a>
+        <a href="Dimoharan_Pragash_CV.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download CV ↓</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+      <div class="socials" id="heroSocials"></div>
+    </div>
+
+    <div style="position:relative">
+      <div class="board" id="tel">
+        <div class="pins t"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="pins b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="float-chip a">▶ try it — it's playable</span>
+        <span class="float-chip b">⚡ 2× award-winning builder</span>
+        <div class="b-head">
+          <div class="b-title">ESP32 · <b>PACKET_SNAKE.ino</b></div>
+          <div class="leds"><i class="on"></i>PWR <i id="ledTx"></i>TX</div>
+        </div>
+        <div class="screen" id="screen">
+          <canvas id="game" width="640" height="640"></canvas>
+          <div class="toast" id="toast">+5 BONUS PACKET</div>
+          <div class="overlay" id="overlay">
+            <h3>Packet<span>Snake</span></h3>
+            <p id="ovText">Steer the data stream, catch the sensor packets, and don't crash the bus.</p>
+            <button class="btn btn-primary" id="startBtn">▶ Start game</button>
+            <p><span class="kbd">←</span><span class="kbd">↑</span><span class="kbd">↓</span><span class="kbd">→</span> or <span class="kbd">WASD</span> · swipe on mobile · <span class="kbd">P</span> pause</p>
+          </div>
+        </div>
+        <div class="dpad"><button class="u" data-d="0,-1">▲</button><button class="l" data-d="-1,0">◀</button><button class="d" data-d="0,1">▼</button><button class="r" data-d="1,0">▶</button></div>
+        <div class="hud">
+          <div><span class="lbl">SCORE</span><span class="seg" id="score">000</span></div>
+          <div style="text-align:center"><span class="lbl">LEVEL</span><span class="seg" id="lvl" style="color:var(--cyan);text-shadow:0 0 10px rgba(61,224,255,.45)">01</span></div>
+          <div style="text-align:right"><span class="lbl">HI-SCORE</span><span class="seg hi" id="hi">000</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+<main>
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-label">About</div><h2>Hardware brain.<br><em>Software hands.</em></h2></div>
+      <p>Final-semester engineer who's as comfortable with a soldering iron and SolidWorks as with Firebase and JavaScript.</p>
+    </div>
+    <div class="bento">
+      <div class="card b-intro reveal">
+        <h3>I build systems where <span>physical sensors meet real-time software and AI</span> — and I care about every layer in between.</h3>
+        <p>I'm a Computer Engineering student driven by innovation and curiosity, with a focus on AI-powered solutions, smart IoT systems and data-driven applications. I enjoy untangling complex problems — whether it's optimising real-time data pipelines or engineering intelligent automation.</p>
+        <p>My work spans embedded firmware, circuit design, 3D-printed mechanical parts, cloud databases, web dashboards and deep learning for computer vision, so I can take an idea from breadboard to a working, demo-ready prototype.</p>
+        <div class="focus-list">
+          <span class="chip">Embedded Systems</span><span class="chip">IoT</span><span class="chip">Machine Vision</span><span class="chip">R&amp;D</span><span class="chip">Automation</span><span class="chip">Cloud Data</span>
+        </div>
+      </div>
+      <div class="card b-stat reveal"><div class="n" data-count="8">0<sup>+</sup></div><div class="l">End-to-end hardware &amp; software projects built</div></div>
+      <a href="#awards" class="card b-stat reveal" style="cursor:pointer"><div class="n" data-count="2">0<sup>🏆</sup></div><div class="l">International competition awards (ICAN &amp; JIIICS 2025) <span style="color:var(--lime)">→ see awards</span></div></a>
+      <div class="card b-avail reveal">
+        <div class="tag">● STATUS</div>
+        <h4>Available from March 2027</h4>
+        <p>Seeking graduate roles in embedded systems, IoT, machine vision, R&amp;D and automation. Open to freelance prototype work now.</p>
+      </div>
+      <div class="card b-loc reveal">
+        <div class="clock" id="klClock">--:--</div>
+        <div class="meta"><b>Kuala Lumpur, Malaysia</b>Bukit Jalil · GMT+8 · Asia Pacific University</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-label">Experience</div><h2>Where I've<br><em>shipped work.</em></h2></div>
+      <p>Hands-on industrial IoT internship covering vision, sensing, mechanical design and documentation.</p>
+    </div>
+    <div class="xp reveal">
+      <div class="xp-side">
+        <div class="co">Averis Sdn. Bhd.</div>
+        <div class="pos">IoT Intern</div>
+        <div class="when">Nov 2025 — Apr 2026<br>Bangsar South, Kuala Lumpur</div>
+        <div class="metrics">
+          <div class="m"><b>6</b><span>months on-site</span></div>
+          <div class="m"><b>5</b><span>workstreams</span></div>
+          <div class="m"><b>3D</b><span>printed prototypes</span></div>
+          <div class="m"><b>ESP32</b><span>sensor circuits</span></div>
+        </div>
+        <a href="https://www.linkedin.com/company/averis/posts/?feedView=all" target="_blank" rel="noopener" class="btn btn-ghost" style="margin-top:24px">Averis on LinkedIn ↗</a>
+      </div>
+      <ul class="xp-list" id="xpList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-label">Selected Work</div><h2>Projects that<br><em>leave the breadboard.</em></h2></div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all">All</button>
+        <button data-f="iot">IoT</button>
+        <button data-f="ai">AI / Vision</button>
+        <button data-f="web">Web</button>
+        <button data-f="hardware">Hardware</button>
+        <button data-f="robotics">Robotics</button>
+      </div>
+    </div>
+    <div class="projects" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-label">Capabilities</div><h2>The toolkit<br><em>behind the builds.</em></h2></div>
+      <p>From low-level C on a microcontroller to CAD, simulation and cloud dashboards.</p>
+    </div>
+    <div class="skills">
+      <div class="sk reveal"><div class="sk-h"><h3>Programming &amp; Web</h3><span class="n">08 languages</span></div><div id="langMeters"></div></div>
+      <div class="sk reveal"><div class="sk-h"><h3>Hardware &amp; Embedded</h3><span class="n">platforms</span></div><div class="tool-grid" id="hwGrid"></div></div>
+      <div class="sk wide reveal"><div class="sk-h"><h3>AI &amp; Machine Vision</h3><span class="n">deep learning · image processing</span></div><div class="stack-row" id="aiRow"></div></div>
+      <div class="sk wide reveal"><div class="sk-h"><h3>Design, Simulation &amp; Tools</h3><span class="n">CAD · EDA · IDE · Cloud</span></div><div class="stack-row" id="toolRow"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AWARDS + EDU ============ -->
+<section id="awards" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-label">Recognition</div><h2>Awards &amp;<br><em>education.</em></h2></div>
+    </div>
+    <div class="awards">
+      <a class="award reveal" href="https://www.linkedin.com/feed/update/urn:li:activity:7368098349993897988/" target="_blank" rel="noopener">
+        <div class="medal" style="background:var(--lime)"></div>
+        <div class="place" style="color:var(--lime)">2nd</div>
+        <div class="ev">ICAN 2025 · Chitkara University, India</div>
+        <h4>1st Runner-Up — ResQZone: Smart Disaster Shelter Allocation System</h4>
+        <p>Placed 2nd among 20 finalists (from 50+ entries) at the 5th International Conference on Computing, Analytics and Networks student symposium, representing Asia Pacific University.</p>
+        <span class="more">View award post on LinkedIn ↗</span>
+      </a>
+      <a class="award reveal" href="https://www.apu.edu.my/news/apu-engineering-teams-shine-johor-international-innovation-symposium-silver-wins" target="_blank" rel="noopener">
+        <div class="medal" style="background:#c0c8d0"></div>
+        <div class="place" style="color:#d6dde3">Silver</div>
+        <div class="ev">JIIICS 2025 · Johor, Malaysia</div>
+        <h4>Offshore Sentinel — AI-Powered Wheeled Drone for Unmanned Cable Surveillance</h4>
+        <p>Silver Medal in the Advanced Sensor Technologies category, recognised for innovation, practical impact and a working prototype demo among international entries.</p>
+        <span class="more">Read the APU news story ↗</span>
+      </a>
+    </div>
+    <div class="awards-cta reveal"><a class="btn btn-primary" href="https://www.linkedin.com/in/dimoharan-pragash-14a6a634a/details/honors/" target="_blank" rel="noopener">View all my awards on LinkedIn ↗</a></div>
+    <div class="edu">
+      <div class="card reveal">
+        <span class="chip">2023 — 2027</span>
+        <h4>B.Eng (Hons) Computer Engineering</h4>
+        <div class="s">Asia Pacific University · Final year, 8th semester</div>
+        <div class="gpa"><b>3.20</b><span>/ 4.00 CGPA</span></div>
+      </div>
+      <div class="card reveal">
+        <span class="chip">Diploma</span>
+        <h4>Diploma in Electronic Engineering (Computer)</h4>
+        <div class="s">Manipal International University</div>
+        <div class="gpa"><b>3.30</b><span>/ 4.00 CGPA</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" style="display:none"><!-- Fiverr services hidden until gigs are live on Fiverr -->
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="sec-label">Freelance</div><h2>Need a prototype?<br><em>Let's build it.</em></h2></div>
+      <p>Available on Fiverr for IoT, embedded and dashboard work. Packages below are starting points — every brief gets a custom quote.</p>
+    </div>
+    <div class="services" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="padding-top:40px">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div style="position:relative">
+        <div class="sec-label">Contact</div>
+        <h2>Let's build something <span>that works.</span></h2>
+        <p style="color:var(--muted);margin-top:18px;max-width:440px">Hiring for embedded, IoT or R&amp;D? Have a prototype idea? My inbox is open — I usually reply within 24 hours.</p>
+        <div class="c-lines" id="cLines"></div>
+      </div>
+      <form id="cForm" novalidate>
+        <div><label>Your name</label><input id="fName" required placeholder="Jane Tan"></div>
+        <div><label>Email</label><input id="fEmail" type="email" required placeholder="jane@company.com"></div>
+        <div><label>I'm reaching out about</label>
+          <select id="fType"><option>Full-time role</option><option>Internship / R&amp;D collaboration</option><option>Freelance project</option><option>Something else</option></select></div>
+        <div><label>Message</label><textarea id="fMsg" required placeholder="Tell me about the project or role…"></textarea></div>
+        <button class="btn btn-primary" type="submit" style="justify-content:center;padding:15px">Copy message &amp; open email ↗</button>
+        <div class="form-note" id="fNote"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span>© <span id="yr"></span> Dimoharan Pragash · Designed &amp; built with care in Kuala Lumpur</span>
+      <span class="mono">References available on request</span>
+      <a href="#top" class="btn btn-ghost" style="padding:8px 16px">Back to top ↑</a>
+    </div>
+    <div class="big-name" id="bigName"><span class="l1">DIMOHARAN</span><span class="l2">PRAGASH</span></div>
+  </div>
+</footer>
+
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+
+<script>
+/* =========================================================
+   EDIT YOUR LINKS HERE
+   GitHub and Fiverr were not in the CV — replace the
+   placeholder usernames below with your real ones.
+   ========================================================= */
+const CONFIG = {
+  email:    "dimoharanpragash@gmail.com",
+  linkedin: "https://www.linkedin.com/in/dimoharan-pragash-14a6a634a/",
+  github:   "https://github.com/Dimoharan",
+  fiverr:   "https://www.fiverr.com/dimoharan_",
+  githubUser: "Dimoharan",
+  cv:       "Dimoharan_Pragash_CV.pdf"
+};
+
+const ICONS = {
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
+  github:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>',
+  fiverr:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 9.6h-2.5l-2 5.8-2-5.8H14v-.4c0-.6.5-1 1-1h1V5.6h-1.3c-2.5 0-3.8 1.5-3.8 3.7v.3H8.2V8.8c0-.6.5-1.1 1.1-1.1h1V5h-1.4C6.4 5 5 6.5 5 8.7v.9H3.4v2.6H5v6.8h3.2v-6.8h2.7v6.8h3.2v-6.8h1l3.1 6.8h2.5L23 9.6z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
+  camera:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+  cube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>',
+  chip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+  wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>'
+};
+
+/* ---------- socials ---------- */
+const socials = [
+  {k:'linkedin',href:CONFIG.linkedin,label:'LinkedIn'},
+  {k:'github',href:CONFIG.github,label:'GitHub'},
+  {k:'fiverr',href:CONFIG.fiverr,label:'Fiverr'},
+  {k:'mail',href:'mailto:'+CONFIG.email,label:'Email'}
+];
+document.getElementById('heroSocials').innerHTML = socials.map(s=>`<a href="${s.href}" target="_blank" rel="noopener" aria-label="${s.label}" title="${s.label}">${ICONS[s.k]}<span>${s.label}</span></a>`).join('');
+document.getElementById('cLines').innerHTML = [
+  {l:'Email',v:CONFIG.email,h:'mailto:'+CONFIG.email},
+  {l:'LinkedIn',v:'in/dimoharan-pragash',h:CONFIG.linkedin},
+  {l:'GitHub',v:'@'+CONFIG.githubUser,h:CONFIG.github},
+  {l:'Fiverr',v:'Hire me for IoT gigs',h:CONFIG.fiverr}
+].map(c=>`<a class="c-line" href="${c.h}" target="_blank" rel="noopener"><span class="l">${c.l}</span><span class="v">${c.v} ↗</span></a>`).join('');
+
+/* ---------- marquee ---------- */
+const mq=['ESP32','Embedded C/C++','Firebase','Raspberry Pi','SolidWorks','IoT Architecture','Python','MATLAB Simulink','Sensor Fusion','3D Printing','Web Dashboards','LabVIEW','Automation','Cadence'];
+document.getElementById('marquee').innerHTML=[...mq,...mq].map(t=>`<span>${t}</span>`).join('');
+
+/* ---------- typed roles ---------- */
+const roles=['smart IoT systems.','embedded firmware.','machine-vision models.','real-time dashboards.','automation that ships.'];
+let ri=0,ci=0,del=false;const tEl=document.getElementById('typed');
+(function type(){const w=roles[ri];tEl.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}else if(!del){del=true;setTimeout(type,1700)}
+  else if(ci>0){ci--;setTimeout(type,35)}else{del=false;ri=(ri+1)%roles.length;setTimeout(type,250)}})();
+
+/* ---------- experience ---------- */
+const xp=[
+ {i:'camera',t:'Industrial vision testing',d:'Compared industrial cameras and ran controlled imaging experiments on focus distance, positioning, lighting, reflections and image consistency.'},
+ {i:'bulb',t:'Imaging rig optimisation',d:'Improved an enclosed imaging test setup through lighting experiments and sample-positioning parts, documenting results for repeatable testing.'},
+ {i:'cube',t:'CAD → 3D-printed mounts',d:'Designed and iterated custom camera mounts in SolidWorks, printed prototypes and validated fit, alignment and stability.'},
+ {i:'chip',t:'ESP32 sensor circuits',d:'Built and tested ESP32 circuits for environmental sensing, infrared device control and GPS data logging.'},
+ {i:'doc',t:'Automation R&D & handover',d:'Contributed research and mechanical concepts for an automation mechanism; prepared design files, test records and technical documentation.'}
+];
+document.getElementById('xpList').innerHTML=xp.map(x=>`<li><div class="ico">${ICONS[x.i]}</div><div><h5>${x.t}</h5><p>${x.d}</p></div></li>`).join('');
+
+/* =========================================================
+   PROJECTS
+   Descriptions come from the CV. KPIs, specs and demo/repo
+   links are SAMPLE DATA — swap in real numbers and URLs.
+   ========================================================= */
+// Project "Code" buttons go to the GitHub profile until each repo exists.
+// When a repo is live, change this back to: r => `${CONFIG.github}/${r}`
+const gh = r => null; // set a real repo URL per project when it's on GitHub
+const P=[
+ {id:'hydro',cat:['iot','web'],size:'feature',color:'#c8ff3d',label:'Final Year Project · In progress',
+  title:'Smart HydroHub — IoT Hydroponic Monitoring & Control',
+  sum:'An ESP32-based automated hydroponic system with real-time Firebase monitoring, offline edge buffering and a crop-aware control framework for growing multiple crops with different needs.',
+  kpis:[['9','sensor channels'],['<2s','dashboard latency'],['100%','offline re-sync']],
+  tags:['ESP32','Firebase','C++','React','pH / TDS / EC','Edge buffering'],
+  points:['Real-time monitoring and local control of temperature, humidity, pH, TDS/EC, water level, circulation, ventilation and lighting.','Data pipeline with timestamped historical logging, offline buffering on the node and automatic sync of unsent records after reconnection.','Crop-aware multi-crop control framework built on evidence-based operating ranges.','Validated through sensor calibration, actuator-response, fault, network-resilience and controlled crop-growth tests.'],
+  spec:[['MCU','ESP32-WROOM'],['Cloud','Firebase RTDB'],['Dashboard','React web app'],['Status','In development']],
+  demo:'https://smart-hydrohub.vercel.app',repo:gh('smart-hydrohub'),vis:'hydro'},
+ {id:'resq',cat:['web'],size:'wide',color:'#3de0ff',label:'Web platform',award:'🥈 ICAN 2025',
+  title:'ResQZone — Smart Disaster Shelter Allocation',
+  sum:'A real-time web platform that guides people to the nearest safe shelter using live availability, location detection, multilingual UI and QR check-in.',
+  kpis:[['2nd','of 20 finalists'],['4','languages'],['QR','check-in']],
+  tags:['JavaScript','Firestore','Google Maps API','QR codes','i18n'],
+  points:['Location detection and live shelter-capacity data to route users to the closest open shelter.','Multilingual interface and QR-based check-in for accessibility in emergencies.','“Join Us” and “Donation” modules to onboard NGOs, volunteers and public contributors.','Won 1st Runner-Up at ICAN 2025 (Chitkara University) representing APU.'],
+  spec:[['Frontend','HTML · CSS · JS'],['Backend','Firebase Firestore'],['Maps','Google Maps API'],['Award','ICAN 2025 · 2nd']],
+  demo:'https://resqzone.vercel.app',repo:gh('resqzone'),vis:'map'},
+ {id:'vote',cat:['iot','hardware','web'],size:'wide',color:'#ff5d7a',label:'IoT security',
+  title:'Smart Voting System — Fingerprint + RFID',
+  sum:'An IoT electronic voting booth with two-step biometric + RFID authentication, an automated privacy door and a live admin web console.',
+  kpis:[['2-step','voter auth'],['Real-time','audit log'],['0','double votes']],
+  tags:['ESP32','AS608 fingerprint','MFRC522 RFID','Servo + solenoid','Firebase','OLED'],
+  points:['Two-step voter authentication with fingerprint recognition and RFID validation for tamper-proof vote casting.','Automated door mechanism to manage occupancy and keep each vote private.','Guided voting interface with OLED visual and buzzer audio feedback.','Responsive web console for real-time access logs and authentication records.'],
+  spec:[['MCU','ESP32'],['Auth','AS608 + MFRC522'],['Actuators','Servo, solenoid lock'],['Cloud','Firebase']],
+  demo:'https://smart-voting-console.vercel.app',repo:gh('smart-voting-system'),vis:'vote'},
+ {id:'perfume',cat:['hardware','robotics'],size:'',color:'#ffb23d',label:'Commercial R&D · In progress',
+  title:'Perfume Vending Machine',
+  sum:'A commercial perfume vending machine covering mechanical design, electronics, control and full prototype assembly.',
+  kpis:[['4','scent bays'],['Cashless','payment ready']],
+  tags:['Mechanical design','Control systems','Integration','Prototyping'],
+  points:['Mechanical design, hardware development and system integration for commercial use.','Integrating mechanical, electronic and control elements into a working prototype — assembly ongoing.'],
+  spec:[['Type','Commercial R&D'],['Scope','Mech + electronics + control'],['Status','Prototype assembly']],
+  demo:null,repo:gh('perfume-vending'),vis:'vend'},
+ {id:'park',cat:['iot','web'],size:'',color:'#3de0ff',label:'Personal R&D',
+  title:'Smart Parking Lot Allocation',
+  sum:'An IoT parking system for residential areas with IR occupancy sensing, RFID access, auto-lock when full and live status online and on LCD.',
+  kpis:[['IR','bay sensing'],['RFID','entry']],
+  tags:['Arduino Uno','IR sensors','RFID','Firebase','LCD','Web'],
+  points:['Automated space allocation using IR sensors per bay.','Auto-lock barrier when full, with status shown on LCD and online via smart devices.','RFID-based entry for efficient resident access.'],
+  spec:[['MCU','Arduino Uno'],['Sensors','IR + RFID'],['Cloud','Firebase']],
+  demo:'https://smart-parking-iot.vercel.app',repo:gh('smart-parking-iot'),vis:'park'},
+ {id:'mount',cat:['iot','web'],size:'',color:'#c8ff3d',label:'Safety tech',
+  title:'Smart Mountaineering Tracker',
+  sum:'A Raspberry Pi tracker with live GPS, distress alerts and a web dashboard showing climber location and environmental data.',
+  kpis:[['Live','GPS map'],['SOS','alerts']],
+  tags:['Raspberry Pi 3','NEO-6M GPS','MPU-6050','Web dashboard'],
+  points:['Real-time GPS tracking to improve mountaineer safety.','Emergency notifications for distress alerts.','Web dashboard with live location and temperature data.'],
+  spec:[['SBC','Raspberry Pi 3'],['GPS','GY-NEO-6MV2'],['IMU/Temp','MPU-6050']],
+  demo:'https://summit-tracker.vercel.app',repo:gh('mountaineering-tracker'),vis:'mount'},
+ {id:'arm',cat:['robotics','iot'],size:'',color:'#ff5d7a',label:'Robotics',
+  title:'Bionic Arm on ESP32',
+  sum:'A servo-driven bionic arm controlled by an ESP32, exploring embedded control and robotics.',
+  kpis:[['5','servo joints'],['Wi-Fi','control']],
+  tags:['ESP32','Servo motors','IoT','Embedded C'],
+  points:['Functional bionic arm with multi-servo actuation.','Wireless control over ESP32 to demonstrate embedded systems and robotics skills.'],
+  spec:[['MCU','ESP32'],['Actuation','Servo motors']],
+  demo:null,repo:gh('esp32-bionic-arm'),vis:'arm'},
+ {id:'piano',cat:['hardware'],size:'',color:'#ffb23d',label:'Analog electronics',
+  title:'Pocket Piano — 555 Timer',
+  sum:'A compact analog piano where each key sets a different 555 timer frequency to produce distinct musical notes.',
+  kpis:[['8','keys / notes'],['0','microcontrollers']],
+  tags:['555 Timer','Analog circuits','Breadboard','Speaker'],
+  points:['Pure-analog design built around a 555 timer IC.','Different RC values per key for distinct tones.','Shows core circuit design and hardware prototyping skills.'],
+  spec:[['Core','NE555 astable'],['Input','Push buttons'],['Output','Speaker']],
+  demo:null,repo:gh('555-pocket-piano'),vis:'piano'},
+ {id:'sentinel',cat:['robotics','iot'],size:'',color:'#3de0ff',label:'AI robotics',award:'🥈 JIIICS 2025',
+  title:'Offshore Sentinel — AI Cable Surveillance Drone',
+  sum:'An AI-powered wheeled drone for unmanned cable inspection on offshore platforms. Silver Medal at JIIICS 2025.',
+  kpis:[['Silver','JIIICS 2025'],['AI','defect vision']],
+  tags:['Computer vision','Sensors','Robotics','Embedded'],
+  points:['Wheeled drone concept for autonomous cable surveillance on offshore platforms.','Silver Medal, Advanced Sensor Technologies category at JIIICS 2025.'],
+  spec:[['Category','Advanced Sensor Tech'],['Award','Silver Medal']],
+  demo:null,repo:gh('offshore-sentinel'),vis:'drone'}
+];
+
+/* ---------- projects from the Dec 2026 CV (real data only) ---------- */
+P.splice(0,P.length,
+ {id:'hydro',cat:['iot','ai'],size:'feature',color:'#c8ff3d',label:'Final Year Project · In progress',
+  title:'HydroNexus — Smart Hydroponic Monitoring & AI Plant Care',
+  sum:'An ESP32 system that monitors and controls a hydroponic setup in real time, with Firebase monitoring, offline buffering, and an AI assistant that checks plant health from ESP32-CAM images using a local vision model.',
+  kpis:[['5','parameters monitored'],['AI','plant-health assistant'],['Offline','buffer + auto-sync']],
+  tags:['ESP32','ESP32-CAM','Firebase','Ollama vision model','pH / TDS / EC','Edge buffering'],
+  points:['Monitors temperature, humidity, pH, TDS/EC and water level, with local control of circulation, ventilation and lighting.','Firebase monitoring with timestamped historical logging, offline buffering and synchronisation after network reconnection.','AI plant monitoring and decision support: an ESP32-CAM captures plant images and a locally hosted Ollama vision model assesses plant health to guide care decisions.','Planned validation: crop-aware control, sensor calibration, actuator and fault testing, network resilience and crop-growth experiments.'],
+  spec:[['MCU','ESP32 + ESP32-CAM'],['Cloud','Firebase'],['AI','Local Ollama vision model'],['Control','Circulation · ventilation · lighting'],['Status','In development']],
+  demo:null,repo:gh('hydroponics'),vis:'hydro'},
+ {id:'retina',cat:['ai'],size:'wide',color:'#ff5d7a',label:'AI · Computer vision · Sep 2025',
+  title:'AI-Based Retinal Disease Detection System',
+  sum:'Classical image processing and deep learning pipelines for multi-label retinal disease classification, with a fine-tuned MobileNetV3-Large and an interactive analysis GUI.',
+  kpis:[['88.7%','mean per-image accuracy'],['~68%','Jaccard index'],['3,200','RFMiD images']],
+  tags:['Python','PyTorch','OpenCV','MobileNetV3-Large','Flask'],
+  points:['Classical image-processing and deep learning pipelines for multi-label retinal disease classification on the 3,200-image RFMiD dataset.','Fine-tuned MobileNetV3-Large with transfer learning, class-specific threshold optimisation and test-time augmentation: 88.7% mean per-image accuracy and about 68% Jaccard index.','Interactive image-analysis GUI, automated prediction logging and evaluation with confusion matrices.'],
+  spec:[['Model','MobileNetV3-Large'],['Dataset','RFMiD · 3,200 images'],['Task','Multi-label classification'],['Accuracy','88.7% mean per-image']],
+  demo:null,repo:'https://github.com/Dimoharan/retinal-disease-detection',vis:'retina'},
+ {id:'resq',cat:['web'],size:'wide',color:'#3de0ff',label:'Web platform',award:'🥈 ICAN 2025',
+  title:'ResQZone — Smart Disaster Shelter Allocation',
+  sum:'A web platform that guides people to safe shelters with location detection, live shelter availability, multilingual access and QR-based check-in.',
+  kpis:[['2nd','of 20 finalist teams'],['50+','entries'],['QR','check-in']],
+  tags:['JavaScript','Firebase Firestore','Google Maps API','QR codes','Multilingual'],
+  points:['Location detection and live shelter availability to guide users to a safe shelter.','Multilingual access and QR-based check-in for emergencies.','NGO and volunteer onboarding and donation modules.','First Runner-Up at ICAN 2025 (Chitkara University, India): 2nd of 20 finalist teams from over 50 entries.'],
+  spec:[['Frontend','HTML · CSS · JS'],['Backend','Firebase Firestore'],['Maps','Google Maps API'],['Award','ICAN 2025 · 2nd']],
+  demo:null,repo:gh('resqzone'),vis:'map'},
+ {id:'vote',cat:['iot','hardware','web'],size:'wide',color:'#ff5d7a',label:'IoT security',
+  title:'Smart Voting System — Fingerprint + RFID',
+  sum:'A voting prototype with fingerprint and RFID authentication, automated access and occupancy control, and a responsive monitoring interface.',
+  kpis:[['2-step','fingerprint + RFID'],['Live','Firebase logging']],
+  tags:['ESP32','AS608 fingerprint','MFRC522 RFID','ESP-NOW','Firebase'],
+  points:['Fingerprint and RFID authentication with automated access and occupancy control.','Visual and audio guidance through the voting process.','Firebase logging and a responsive interface for activity monitoring and authentication records.'],
+  spec:[['MCU','ESP32'],['Auth','AS608 + MFRC522'],['Cloud','Firebase']],
+  demo:null,repo:'https://github.com/Dimoharan/smart-voting-system',vis:'vote'},
+ {id:'meditriage',cat:['web'],size:'wide',color:'#3de0ff',label:'Web app · Simulation',
+  title:'MediTriage — Emergency Incident Coordination',
+  sum:'A React and Firebase simulation of emergency incident coordination across operator, clinician and administrator dashboards.',
+  kpis:[['3','role dashboards'],['React','+ Firebase']],
+  tags:['React','Firebase','JavaScript','Role-based dashboards'],
+  points:['Simulates how an emergency incident is coordinated between operators, clinicians and administrators.','Separate dashboards for each role, built with React and Firebase.'],
+  spec:[['Frontend','React'],['Backend','Firebase'],['Roles','Operator · Clinician · Admin']],
+  demo:null,repo:'https://github.com/Dimoharan/meditriage',vis:'map'},
+ {id:'sentinel',cat:['robotics','ai'],size:'wide',color:'#3de0ff',label:'AI robotics',award:'🥈 JIIICS 2025',
+  title:'Offshore Sentinel — AI Cable Surveillance Drone',
+  sum:'An AI-powered wheeled drone for unmanned cable surveillance on offshore platforms. Silver Award, Advanced Sensor Technologies category, JIIICS 2025.',
+  kpis:[['Silver','JIIICS 2025'],['AI','cable surveillance']],
+  tags:['AI','Sensors','Robotics','Embedded'],
+  points:['AI-powered wheeled drone concept for unmanned cable surveillance on offshore platforms.','Silver Award in the Advanced Sensor Technologies category at JIIICS 2025.'],
+  spec:[['Category','Advanced Sensor Technologies'],['Award','Silver · JIIICS 2025']],
+  demo:null,repo:gh('offshore-sentinel'),vis:'drone'},
+ {id:'park',cat:['iot','web'],size:'wide',color:'#3de0ff',label:'IoT prototype',
+  title:'Smart Parking Lot Allocation System',
+  sum:'A parking prototype with occupancy sensing, RFID access, automatic locking when full, and availability shown on an LCD and the web.',
+  kpis:[['IR','bay sensing'],['RFID','entry'],['Auto','lock when full']],
+  tags:['Arduino Uno','IR sensors','RFID','Firebase','LCD','Web'],
+  points:['Occupancy sensing with IR sensors.','RFID access and automatic locking when the lot is full.','Availability shown on an LCD and a web display.'],
+  spec:[['MCU','Arduino Uno'],['Sensors','IR + RFID'],['Cloud','Firebase']],
+  demo:null,repo:gh('smart-parking'),vis:'park'},
+ {id:'mount',cat:['iot','web'],size:'wide',color:'#c8ff3d',label:'Safety tech',
+  title:'Smart Mountaineering Tracker',
+  sum:'A Raspberry Pi tracker with live GPS location, emergency notifications and a dashboard for location and environmental data.',
+  kpis:[['Live','GPS location'],['SOS','emergency alerts']],
+  tags:['Raspberry Pi 3','GY-NEO-6MV2 GPS','Sensors','Web dashboard'],
+  points:['Live GPS location tracking.','Emergency notifications.','Dashboard for location and environmental data.'],
+  spec:[['SBC','Raspberry Pi 3'],['GPS','GY-NEO-6MV2']],
+  demo:null,repo:gh('mountaineering-tracker'),vis:'mount'},
+ {id:'perfume',cat:['hardware','robotics'],size:'wide',color:'#ffb23d',label:'Commercial R&D',
+  title:'Perfume Vending Machine',
+  sum:'A perfume vending machine for commercial use, covering mechanical design, hardware, control integration and prototype assembly.',
+  kpis:[],tags:['Mechanical design','Control systems','Integration','Prototyping'],
+  points:['Mechanical design, hardware development and system integration for commercial use.','Integrating mechanical, electronic and control elements into a working prototype.'],
+  spec:[['Type','Commercial R&D'],['Scope','Mech + electronics + control']],
+  demo:null,repo:gh('perfume-vending'),vis:'vend'},
+ {id:'arm',cat:['robotics','iot'],size:'wide',color:'#ff5d7a',label:'Robotics',
+  title:'Bionic Arm on ESP32',
+  sum:'A servo-driven bionic arm controlled by an ESP32, exploring embedded control and robotics.',
+  kpis:[],tags:['ESP32','Servo motors','IoT','Embedded C'],
+  points:['Functional bionic arm actuated by servo motors.','Controlled through an ESP32 to demonstrate embedded systems and robotics skills.'],
+  spec:[['MCU','ESP32'],['Actuation','Servo motors']],
+  demo:null,repo:gh('esp32-bionic-arm'),vis:'arm'},
+ {id:'piano',cat:['hardware'],size:'wide',color:'#ffb23d',label:'Analog electronics',
+  title:'Pocket Piano — 555 Timer',
+  sum:'A compact analog piano where each key sets a different 555 timer frequency to produce a distinct musical tone.',
+  kpis:[],tags:['555 Timer','Analog circuits','Breadboard','Speaker'],
+  points:['Analog circuit built around a 555 timer IC.','A different frequency per key for distinct tones.','Circuit design and hardware prototyping.'],
+  spec:[['Core','555 timer'],['Input','Push buttons'],['Output','Speaker']],
+  demo:null,repo:gh('555-pocket-piano'),vis:'piano'}
+);
+
+/* ---------- procedural project artwork (SVG) ---------- */
+function vis(type,c,fit){
+  const grid=`<defs><pattern id="g${type}" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1a232b" stroke-width="1"/></pattern><radialGradient id="r${type}" cx="70%" cy="20%" r="80%"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><rect width="800" height="500" fill="#0c1013"/><rect width="800" height="500" fill="url(#g${type})"/><rect width="800" height="500" fill="url(#r${type})"/>`;
+  const panel=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#10151a" stroke="#2a3742"/>`;
+  let s='';
+  if(type==='hydro'){
+    s+=panel(60,60,680,380);
+    s+=`<text x="90" y="105" fill="#8a99a6" font-family="JetBrains Mono" font-size="14">HYDRONEXUS · NODE-01 · LIVE</text>`;
+    const g=[['pH','6.1',c],['TDS','842','#3de0ff'],['TEMP','24.3','#ffb23d'],['RH','68%','#ff5d7a']];
+    g.forEach((q,i)=>{const x=90+i*160;s+=`<rect x="${x}" y="130" width="140" height="96" rx="10" fill="#0c1013" stroke="#1e2830"/><text x="${x+16}" y="158" fill="#5b6a76" font-family="JetBrains Mono" font-size="12">${q[0]}</text><text x="${x+16}" y="200" fill="#e8eef2" font-family="Space Grotesk" font-weight="600" font-size="34">${q[1]}</text><rect x="${x+16}" y="212" width="108" height="4" rx="2" fill="#1e2830"/><rect x="${x+16}" y="212" width="${50+i*14}" height="4" rx="2" fill="${q[2]}"/>`});
+    let d='M90 380';for(let i=0;i<=30;i++){d+=` L${90+i*20.6} ${360-Math.sin(i*.5)*30-Math.cos(i*.23)*24-i*1.2}`}
+    s+=`<path d="${d} L708 410 L90 410Z" fill="${c}" opacity=".08"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+    s+=`<text x="90" y="268" fill="#5b6a76" font-family="JetBrains Mono" font-size="12">EC · 24H HISTORY</text>`;
+  } else if(type==='map'){
+    for(let i=0;i<9;i++)s+=`<path d="M${-40+i*110} 0 Q ${60+i*90} 250 ${-20+i*100} 500" stroke="#1e2830" stroke-width="2" fill="none"/>`;
+    s+=`<path d="M120 400 C 260 380, 300 250, 420 260 S 600 150, 660 120" stroke="${c}" stroke-width="4" fill="none" stroke-dasharray="10 8"/>`;
+    [[120,400,'#e8eef2'],[660,120,c],[300,170,'#ff5d7a'],[540,330,'#ffb23d']].forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="26" fill="${p[2]}" opacity=".15"/><circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${p[2]}"/>`});
+    s+=panel(470,70,300,96)+`<text x="492" y="104" fill="#8a99a6" font-family="JetBrains Mono" font-size="12">NEAREST SHELTER</text><text x="492" y="138" fill="#e8eef2" font-family="Space Grotesk" font-weight="600" font-size="22">Shelter B · 1.2 km</text>`;
+    s+=panel(30,400,190,70)+`<text x="50" y="442" fill="${c}" font-family="Space Grotesk" font-weight="600" font-size="20">● Beds available</text>`;
+  } else if(type==='vote'){
+    s+=panel(80,70,300,360);
+    s+=`<circle cx="230" cy="200" r="70" fill="none" stroke="${c}" stroke-width="2" opacity=".5"/>`;
+    for(let i=0;i<6;i++)s+=`<path d="M${180+i*4} ${170+i*6} Q230 ${120+i*8} ${280-i*4} ${170+i*6}" fill="none" stroke="${c}" stroke-width="2.5" opacity="${.4+i*.1}"/>`;
+    s+=`<text x="230" y="320" text-anchor="middle" fill="#e8eef2" font-family="Space Grotesk" font-weight="600" font-size="22">Fingerprint ✓</text><text x="230" y="350" text-anchor="middle" fill="#5b6a76" font-family="JetBrains Mono" font-size="13">RFID card · waiting</text><rect x="130" y="375" width="200" height="8" rx="4" fill="#1e2830"/><rect x="130" y="375" width="110" height="8" rx="4" fill="${c}"/>`;
+    s+=panel(420,70,300,360);
+    s+=`<text x="444" y="106" fill="#8a99a6" font-family="JetBrains Mono" font-size="12">ACCESS LOG</text>`;
+    ['08:42 V-1029 ✓','08:44 V-0871 ✓','08:47 V-1102 ✗ RFID','08:49 V-0453 ✓','08:52 V-0990 ✓','08:55 V-1210 ✓'].forEach((l,i)=>{s+=`<rect x="440" y="${124+i*46}" width="260" height="36" rx="8" fill="#0c1013"/><text x="456" y="${147+i*46}" fill="${l.includes('✗')?'#ff5d7a':'#e8eef2'}" font-family="JetBrains Mono" font-size="13">${l}</text>`});
+  } else if(type==='vend'){
+    s+=`<rect x="260" y="40" width="280" height="420" rx="20" fill="#10151a" stroke="#2a3742" stroke-width="2"/><rect x="285" y="70" width="230" height="230" rx="10" fill="#0c1013" stroke="#1e2830"/>`;
+    [0,1,2,3].forEach(i=>{const x=305+(i%2)*110,y=88+Math.floor(i/2)*106;s+=`<rect x="${x+25}" y="${y}" width="40" height="14" rx="3" fill="#2a3742"/><path d="M${x+15} ${y+14} h60 v70 a8 8 0 0 1 -8 8 h-44 a8 8 0 0 1 -8 -8z" fill="${['#ffb23d','#ff5d7a','#3de0ff','#c8ff3d'][i]}" opacity=".75"/>`});
+    s+=`<rect x="285" y="320" width="230" height="56" rx="10" fill="#0c1013" stroke="${c}"/><text x="400" y="355" text-anchor="middle" fill="${c}" font-family="JetBrains Mono" font-size="15">TAP TO SPRAY · RM 5</text><rect x="350" y="400" width="100" height="30" rx="8" fill="#1e2830"/>`;
+  } else if(type==='park'){
+    for(let i=0;i<6;i++){const x=90+i*105,full=[1,0,1,1,0,1][i];s+=`<rect x="${x}" y="90" width="90" height="160" rx="6" fill="none" stroke="#2a3742" stroke-width="2" stroke-dasharray="6 6"/>`;
+      if(full)s+=`<rect x="${x+15}" y="115" width="60" height="110" rx="14" fill="#1e2830"/><rect x="${x+22}" y="130" width="46" height="26" rx="5" fill="#2a3742"/>`;
+      s+=`<circle cx="${x+45}" cy="275" r="7" fill="${full?'#ff5d7a':c}"/>`}
+    s+=panel(200,320,400,110)+`<rect x="225" y="345" width="350" height="60" rx="6" fill="#0a1a0a" stroke="${c}"/><text x="400" y="384" text-anchor="middle" fill="${c}" font-family="JetBrains Mono" font-size="20">FREE: 2 / 6  · B2, B5</text>`;
+  } else if(type==='mount'){
+    s+=`<path d="M0 500 L160 260 L260 360 L420 120 L560 330 L640 240 L800 500Z" fill="#141b21" stroke="#2a3742" stroke-width="2"/><path d="M380 180 L420 120 L460 180 L440 170 L420 190 L400 170Z" fill="#e8eef2" opacity=".6"/>`;
+    s+=`<path d="M120 470 Q 220 380 270 380 T 380 250 T 420 150" stroke="${c}" stroke-width="3" fill="none" stroke-dasharray="8 7"/><circle cx="380" cy="250" r="22" fill="${c}" opacity=".2"/><circle cx="380" cy="250" r="8" fill="${c}"/>`;
+    s+=panel(530,40,240,110)+`<text x="552" y="74" fill="#8a99a6" font-family="JetBrains Mono" font-size="12">CLIMBER 03 · LIVE</text><text x="552" y="108" fill="#e8eef2" font-family="Space Grotesk" font-weight="600" font-size="22">3,214 m · 4°C</text><text x="552" y="134" fill="${c}" font-family="JetBrains Mono" font-size="12">● GPS lock · 9 sats</text>`;
+  } else if(type==='arm'){
+    s+=`<rect x="300" y="400" width="200" height="40" rx="10" fill="#1e2830"/><g stroke="${c}" stroke-width="22" stroke-linecap="round" fill="none"><path d="M400 400 L360 270"/><path d="M360 270 L480 190"/></g><g fill="#0c1013" stroke="#e8eef2" stroke-width="3"><circle cx="400" cy="400" r="18"/><circle cx="360" cy="270" r="16"/><circle cx="480" cy="190" r="14"/></g><g stroke="#e8eef2" stroke-width="7" stroke-linecap="round"><path d="M480 190 L530 150"/><path d="M480 190 L540 175"/><path d="M480 190 L535 200"/><path d="M480 190 L520 225"/></g>`;
+    s+=panel(560,300,210,130)+`<text x="580" y="334" fill="#8a99a6" font-family="JetBrains Mono" font-size="12">SERVO ANGLES</text>`;[['S1',90],['S2',42],['S3',128]].forEach((q,i)=>{s+=`<text x="580" y="${364+i*24}" fill="#e8eef2" font-family="JetBrains Mono" font-size="13">${q[0]}  ${q[1]}°</text><rect x="660" y="${355+i*24}" width="90" height="6" rx="3" fill="#1e2830"/><rect x="660" y="${355+i*24}" width="${q[1]/180*90}" height="6" rx="3" fill="${c}"/>`});
+  } else if(type==='piano'){
+    s+=`<rect x="120" y="140" width="560" height="240" rx="18" fill="#10151a" stroke="#2a3742" stroke-width="2"/>`;
+    for(let i=0;i<8;i++)s+=`<rect x="${145+i*64}" y="200" width="56" height="160" rx="6" fill="${i===3?c:'#e8eef2'}" opacity="${i===3?1:.9}"/>`;
+    [0,1,3,4,5].forEach(i=>{s+=`<rect x="${187+i*64}" y="200" width="30" height="95" rx="4" fill="#07090b"/>`});
+    let d='M140 90';for(let i=0;i<52;i++)d+=` L${140+i*10.4} ${90+(i%2?-22:22)}`;s+=`<path d="${d}" stroke="${c}" stroke-width="2.5" fill="none"/><text x="140" y="440" fill="#5b6a76" font-family="JetBrains Mono" font-size="14">f = 1.44 / ((R1 + 2R2) · C)</text>`;
+  } else if(type==='retina'){
+    s+=`<defs><radialGradient id="fund" cx="45%" cy="50%" r="55%"><stop offset="0" stop-color="#ff9a5c"/><stop offset=".6" stop-color="#c2412f"/><stop offset="1" stop-color="#3a0d12"/></radialGradient></defs>`;
+    s+=`<circle cx="260" cy="250" r="170" fill="url(#fund)"/><circle cx="330" cy="235" r="30" fill="#ffe3a3" opacity=".9"/><circle cx="210" cy="260" r="16" fill="#5a1414" opacity=".7"/>`;
+    ['M330 235 C 280 180, 200 150, 120 170','M330 235 C 300 300, 220 360, 140 360','M330 235 C 380 170, 400 120, 380 90','M330 235 C 390 300, 410 350, 380 410','M330 235 C 250 230, 180 240, 100 250'].forEach(d=>s+=`<path d="${d}" stroke="#7a1010" stroke-width="5" fill="none" opacity=".75"/>`);
+    s+=`<rect x="92" y="82" width="336" height="336" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/>`;
+    s+=panel(480,70,280,360)+`<text x="502" y="104" fill="#8a99a6" font-family="JetBrains Mono" font-size="12">MobileNetV3-L · PREDICTIONS</text>`;
+    [['Diabetic retinopathy',.86],['Media haze',.71],['Optic disc cupping',.34],['Drusen',.12],['Normal',.05]].forEach((q,i)=>{const y=140+i*56;s+=`<text x="502" y="${y}" fill="#e8eef2" font-family="Inter" font-size="14">${q[0]}</text><rect x="502" y="${y+12}" width="236" height="8" rx="4" fill="#1e2830"/><rect x="502" y="${y+12}" width="${236*q[1]}" height="8" rx="4" fill="${q[1]>.5?c:'#5b6a76'}"/>`});
+  } else if(type==='drone'){
+    s+=`<path d="M0 360 L800 330" stroke="#2a3742" stroke-width="14"/><path d="M0 360 L800 330" stroke="#ffb23d" stroke-width="3" stroke-dasharray="30 20" opacity=".6"/>`;
+    s+=`<rect x="300" y="230" width="200" height="80" rx="16" fill="#141b21" stroke="${c}" stroke-width="2"/><circle cx="330" cy="320" r="26" fill="#0c1013" stroke="#e8eef2" stroke-width="3"/><circle cx="470" cy="320" r="26" fill="#0c1013" stroke="#e8eef2" stroke-width="3"/><rect x="380" y="200" width="40" height="30" rx="6" fill="#1e2830"/><circle cx="400" cy="215" r="8" fill="${c}"/>`;
+    s+=`<path d="M408 215 L620 120 L620 300Z" fill="${c}" opacity=".1"/><rect x="560" y="200" width="70" height="60" rx="4" fill="none" stroke="#ff5d7a" stroke-width="2"/><text x="560" y="190" fill="#ff5d7a" font-family="JetBrains Mono" font-size="12">wear 0.87</text>`;
+  }
+  return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid ${fit||'slice'}">${grid}${s}</svg>`;
+}
+
+const grid=document.getElementById('projGrid');
+grid.innerHTML=P.map(p=>`
+ <article class="proj ${p.size} reveal" data-cat="${p.cat.join(' ')}" data-id="${p.id}">
+  <div class="proj-vis">${vis(p.vis,p.color,p.size==='feature'?'meet':'slice')}<span class="badge">${p.label}</span>${p.award?`<span class="badge award">${p.award}</span>`:''}</div>
+  <div class="proj-body">
+   <div class="proj-cat">${p.cat.join(' · ')}</div>
+   <h3>${p.title}</h3>
+   <p>${p.sum}</p>
+   ${p.size&&p.kpis.length?`<div class="kpis">${p.kpis.map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>`:''}
+   <div class="tags">${p.tags.slice(0,p.size?6:4).map(t=>`<span>${t}</span>`).join('')}</div>
+   <div class="proj-foot">
+    <div class="links">${p.demo?`<a href="${p.demo}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Live demo ↗</a>`:''}${p.repo?`<a href="${p.repo}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Code ↗</a>`:'<span>View details</span>'}</div>
+    <span class="arrow">→</span>
+   </div>
+  </div>
+ </article>`).join('');
+
+/* filters */
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.proj').forEach(el=>{el.classList.toggle('hide',f!=='all'&&!el.dataset.cat.includes(f))});
+});
+
+/* modal */
+const modal=document.getElementById('modal'),mBox=document.getElementById('modalBox');
+grid.addEventListener('click',e=>{
+  const card=e.target.closest('.proj');if(!card)return;
+  const p=P.find(x=>x.id===card.dataset.id);
+  mBox.innerHTML=`<div class="modal-vis">${vis(p.vis,p.color,'meet')}<button class="modal-close" aria-label="Close">✕</button></div>
+  <div class="modal-in"><div class="proj-cat">${p.label}${p.award?' · '+p.award:''}</div><h3>${p.title}</h3><p class="sum">${p.sum}</p>
+   <div class="modal-grid"><div><h4>What I built</h4><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div><h4>Spec sheet</h4><div class="spec">${p.spec.map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div>
+   <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></div>
+   <div class="modal-actions">${p.demo?`<a class="btn btn-primary" href="${p.demo}" target="_blank" rel="noopener">Live demo ↗</a>`:''}${p.repo?`<a class="btn btn-ghost" href="${p.repo}" target="_blank" rel="noopener">${ICONS.github.replace('<svg','<svg width="16" height="16"')} View code</a>`:''}<a class="btn btn-ghost" href="${CONFIG.linkedin}details/projects/" target="_blank" rel="noopener">On LinkedIn ↗</a></div>
+  </div>`;
+  modal.classList.add('open');document.body.style.overflow='hidden';
+});
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.modal-close'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ---------- skills ---------- */
+const langs=[['C / C++',88,'Advanced'],['Python',84,'Advanced'],['HTML & CSS',82,'Advanced'],['JavaScript',76,'Proficient'],['Java',68,'Proficient'],['SQL',66,'Proficient']];
+document.getElementById('langMeters').innerHTML=langs.map(l=>`<div class="meter"><div class="top"><span>${l[0]}</span><span>${l[2]}</span></div><div class="track"><div class="fill" data-w="${l[1]}"></div></div></div>`).join('');
+const hw=[['ESP32','Wi-Fi/BLE MCU'],['Arduino','Prototyping'],['Raspberry Pi','Linux SBC'],['NodeMCU','ESP8266 IoT'],['Sensors','pH · TDS · GPS · IMU'],['RFID / Biometric','MFRC522 · AS608'],['Actuators','Servo · solenoid · relay'],['3D Printing','Rapid prototyping'],['555 / Analog','Circuit design']];
+document.getElementById('hwGrid').innerHTML=hw.map(h=>`<div class="tool"><b>${h[0]}</b><span>${h[1]}</span></div>`).join('');
+const ai=['PyTorch','OpenCV','MobileNetV3','CNNs','Transfer learning','Image processing','Threshold optimisation','Test-time augmentation'];
+document.getElementById('aiRow').innerHTML=ai.map(t=>`<span class="chip">${t}</span>`).join('');
+const tools=['SolidWorks','AutoCAD','MATLAB / Simulink','LabVIEW','Cadence','Multisim','3D printing','Firebase Realtime DB','Firestore','Google Maps API','Eclipse IDE','CodeBlocks','Sublime Text','Git & GitHub','Arduino IDE'];
+document.getElementById('toolRow').innerHTML=tools.map(t=>`<span class="chip">${t}</span>`).join('');
+
+/* ---------- services (sample Fiverr packages) ---------- */
+const svc=[
+ {i:'chip',t:'ESP32 / Arduino Firmware',d:'Custom firmware for sensors, actuators, Wi-Fi/BLE and cloud upload — clean, documented code.',p:'$45'},
+ {i:'dash',t:'IoT Dashboard + Firebase',d:'Real-time web dashboard wired to Firebase with charts, alerts and device control.',p:'$80'},
+ {i:'wave',t:'Circuit & Sensor Prototyping',d:'Schematic, component selection, breadboard build and testing for your idea.',p:'$60'},
+ {i:'cube',t:'SolidWorks Parts & Mounts',d:'Enclosures, brackets and mounts designed for 3D printing, with STL + STEP files.',p:'$35'}
+];
+document.getElementById('svcGrid').innerHTML=svc.map(s=>`<div class="svc reveal"><div class="ic">${ICONS[s.i]}</div><h4>${s.t}</h4><p>${s.d}</p><div class="price"><b><small>Starting at</small>${s.p}</b><a href="${CONFIG.fiverr}" target="_blank" rel="noopener">Order on Fiverr ↗</a></div></div>`).join('');
+
+/* ---------- contact form ---------- */
+document.getElementById('cForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=fName.value.trim(),em=fEmail.value.trim(),m=fMsg.value.trim(),t=fType.value,note=document.getElementById('fNote');
+  if(!n||!em||!m||!/^\S+@\S+\.\S+$/.test(em)){note.className='form-note';note.textContent='Please fill in your name, a valid email and a message.';return}
+  const body=`Hi Dimoharan,\n\n${m}\n\n— ${n} (${em})`;
+  try{await navigator.clipboard.writeText(`Subject: ${t} — ${n}\n\n${body}`);note.className='form-note ok';note.textContent=`Message copied ✓ — paste it into an email to ${CONFIG.email}`}
+  catch{note.className='form-note ok';note.textContent=`Please email your message to ${CONFIG.email}`}
+  const a=document.createElement('a');a.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(t+' — '+n)}&body=${encodeURIComponent(body)}`;a.target='_blank';a.click();
+});
+
+/* ---------- PACKET SNAKE mini-game ---------- */
+(()=>{
+const N=16,cv=document.getElementById('game'),g=cv.getContext('2d'),C=cv.width/N;
+const ov=document.getElementById('overlay'),ovText=document.getElementById('ovText'),startBtn=document.getElementById('startBtn');
+const scoreEl=document.getElementById('score'),hiEl=document.getElementById('hi'),lvlEl=document.getElementById('lvl'),toast=document.getElementById('toast'),tx=document.getElementById('ledTx');
+let hi=0;try{hi=+localStorage.getItem('pktSnakeHi')||0}catch(e){}
+const pad=n=>String(n).padStart(3,'0');hiEl.textContent=pad(hi);
+let snake,dir,queue,food,bonus,score,state='demo',speed,acc=0,last=0,bursts=[],t=0,paused=false;
+function reset(){snake=[{x:5,y:8},{x:4,y:8},{x:3,y:8}];dir={x:1,y:0};queue=[];score=0;speed=150;bonus=null;placeFood();upd()}
+function free(){let p;do{p={x:Math.random()*N|0,y:Math.random()*N|0}}while(snake.some(s=>s.x===p.x&&s.y===p.y)||(food&&food.x===p.x&&food.y===p.y));return p}
+function placeFood(){food=null;food=free()}
+function upd(){scoreEl.textContent=pad(score);lvlEl.textContent=String(Math.min(99,1+Math.floor(score/10))).padStart(2,'0')}
+function hits(p){return p.x<0||p.y<0||p.x>=N||p.y>=N||snake.slice(0,-1).some(s=>s.x===p.x&&s.y===p.y)}
+function aiDir(){ // demo autopilot: greedy toward food, avoid walls/self
+  const h=snake[0],opts=[{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}].filter(d=>!(d.x===-dir.x&&d.y===-dir.y));
+  const target=bonus||food;let best=null,bd=1e9;
+  for(const d of opts){const p={x:h.x+d.x,y:h.y+d.y};if(hits(p))continue;
+    let room=0;for(const e of [{x:1,y:0},{x:-1,y:0},{x:0,y:1},{x:0,y:-1}]){if(!hits({x:p.x+e.x,y:p.y+e.y}))room++}
+    const dist=Math.abs(p.x-target.x)+Math.abs(p.y-target.y)-room*.6+Math.random()*.3;if(dist<bd){bd=dist;best=d}}
+  return best||dir}
+function step(){
+  if(state==='demo')dir=aiDir();else if(queue.length)dir=queue.shift();
+  const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(hits(h)){if(state==='demo'){reset();return}return over()}
+  snake.unshift(h);
+  if(h.x===food.x&&h.y===food.y){score++;burst(h,'200,255,61');placeFood();blink();if(state==='play'){speed=Math.max(60,speed-4);if(!bonus&&Math.random()<.22)spawnBonus()}}
+  else if(bonus&&h.x===bonus.x&&h.y===bonus.y){score+=5;burst(h,'255,178,61');bonus=null;blink();if(state==='play'){toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),900)}}
+  else snake.pop();
+  if(bonus&&--bonus.ttl<=0)bonus=null;
+  if(state==='play')upd()}
+function spawnBonus(){bonus={...free(),ttl:40}}
+function blink(){tx.className='tx';setTimeout(()=>tx.className='',120)}
+function burst(p,c){for(let i=0;i<14;i++){const a=Math.random()*6.28,v=1+Math.random()*3;bursts.push({x:(p.x+.5)*C,y:(p.y+.5)*C,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}
+function over(){state='over';
+  if(score>hi){hi=score;hiEl.textContent=pad(hi);try{localStorage.setItem('pktSnakeHi',hi)}catch(e){}}
+  ovText.innerHTML=`Bus collision! You routed <b style="color:var(--lime)">${score}</b> packet${score===1?'':'s'}.${score>=hi&&score>0?'<br><span style="color:var(--amber)">★ New high score</span>':''}`;
+  startBtn.textContent='↻ Play again';ov.classList.remove('hide')}
+function start(){reset();state='play';paused=false;ov.classList.add('hide');cv.parentElement.focus?.()}
+startBtn.onclick=start;
+function led(x,y,col,glow,r=.36){const cx=(x+.5)*C,cy=(y+.5)*C;
+  if(glow){g.shadowColor=col;g.shadowBlur=glow}g.fillStyle=col;g.beginPath();g.arc(cx,cy,C*r,0,7);g.fill();g.shadowBlur=0}
+function draw(){
+  g.fillStyle='#06080a';g.fillRect(0,0,cv.width,cv.height);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++)led(x,y,'#121a20',0,.3);
+  const pulse=.5+Math.sin(t/180)*.5;
+  led(food.x,food.y,`rgba(61,224,255,${.7+pulse*.3})`,18+pulse*12,.38);
+  if(bonus){const fl=bonus.ttl<10&&(t/100|0)%2;if(!fl)led(bonus.x,bonus.y,'#ffb23d',26,.42)}
+  snake.forEach((s,i)=>{const k=1-i/(snake.length+4);led(s.x,s.y,i?`rgba(200,255,61,${.35+k*.6})`:'#eaffb0',i?10:24,i?.36:.42)});
+  bursts=bursts.filter(b=>b.l>0);for(const b of bursts){b.x+=b.vx;b.y+=b.vy;b.l-=.04;g.fillStyle=`rgba(${b.c},${b.l})`;g.fillRect(b.x-2,b.y-2,4,4)}
+  if(paused){g.fillStyle='rgba(6,8,10,.6)';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#e8eef2';g.font='600 40px Space Grotesk';g.textAlign='center';g.fillText('PAUSED',cv.width/2,cv.height/2)}
+}
+function loop(ts){const dt=ts-last;last=ts;t=ts;
+  if(!paused&&state!=='over'){acc+=dt;const sp=state==='demo'?110:speed;while(acc>sp){step();acc-=sp;if(state==='over')break}}
+  draw();requestAnimationFrame(loop)}
+function turn(x,y){if(state!=='play')return;const ref=queue.length?queue[queue.length-1]:dir;if(ref.x===-x&&ref.y===-y||(ref.x===x&&ref.y===y))return;if(queue.length<3)queue.push({x,y})}
+const keys={ArrowUp:[0,-1],w:[0,-1],W:[0,-1],ArrowDown:[0,1],s:[0,1],S:[0,1],ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],ArrowRight:[1,0],d:[1,0],D:[1,0]};
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select'))return;
+  if(state==='play'&&keys[e.key]){e.preventDefault();turn(...keys[e.key])}
+  else if(state==='play'&&(e.key==='p'||e.key==='P'||e.key===' ')){e.preventDefault();paused=!paused}
+  else if(state!=='play'&&(e.key===' '||e.key==='Enter')&&document.getElementById('tel').getBoundingClientRect().bottom>0&&scrollY<innerHeight*.8&&document.activeElement===document.body){e.preventDefault();start()}
+});
+document.querySelectorAll('.dpad button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();const[x,y]=b.dataset.d.split(',').map(Number);if(state!=='play')start();turn(x,y)}));
+let sx0,sy0;const scr=document.getElementById('screen');
+scr.addEventListener('touchstart',e=>{sx0=e.touches[0].clientX;sy0=e.touches[0].clientY},{passive:true});
+scr.addEventListener('touchmove',e=>{if(state==='play')e.preventDefault()},{passive:false});
+scr.addEventListener('touchend',e=>{if(sx0==null)return;const dx=e.changedTouches[0].clientX-sx0,dy=e.changedTouches[0].clientY-sy0;sx0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;Math.abs(dx)>Math.abs(dy)?turn(Math.sign(dx),0):turn(0,Math.sign(dy))});
+reset();requestAnimationFrame(loop);
+})();
+
+
+/* clocks (KL time) */
+function clocks(){const d=new Date();const f=o=>d.toLocaleTimeString('en-GB',{timeZone:'Asia/Kuala_Lumpur',...o});
+  document.getElementById('klClock').textContent=f({hour:'2-digit',minute:'2-digit'})}
+clocks();setInterval(clocks,1000);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---------- 3D tilt on telemetry ---------- */
+const tel=document.getElementById('tel');
+tel.addEventListener('mousemove',e=>{const r=tel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tel.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`});
+tel.addEventListener('mouseleave',()=>tel.style.transform='');
+
+/* ---------- IoT mesh background ---------- */
+const cv=document.getElementById('mesh'),cx=cv.getContext('2d');let W,H,nodes=[],mouse={x:-999,y:-999};
+function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;
+  const n=Math.min(90,Math.floor(cv.offsetWidth*cv.offsetHeight/16000));nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,p:Math.random()*6.28}))}
+size();addEventListener('resize',size);
+cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=(e.clientX-r.left)*devicePixelRatio;mouse.y=(e.clientY-r.top)*devicePixelRatio});
+function frame(){cx.clearRect(0,0,W,H);const D=150*devicePixelRatio;
+  for(const a of nodes){a.x+=a.vx;a.y+=a.vy;a.p+=.03;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+    const dm=Math.hypot(a.x-mouse.x,a.y-mouse.y);if(dm<D*1.3){a.x+=(a.x-mouse.x)/dm*.6;a.y+=(a.y-mouse.y)/dm*.6}}
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(d<D){cx.strokeStyle=`rgba(200,255,61,${(1-d/D)*.18})`;cx.lineWidth=devicePixelRatio;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  for(const a of nodes){cx.fillStyle=`rgba(200,255,61,${.35+Math.sin(a.p)*.25})`;cx.beginPath();cx.arc(a.x,a.y,1.8*devicePixelRatio,0,7);cx.fill()}
+  requestAnimationFrame(frame)}
+frame();
+
+/* cursor glow */
+const glow=document.getElementById('glow');addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+/* ---------- reveal, counters, meters, nav ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  el.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  el.querySelectorAll('[data-count]').forEach(c=>{const t=+c.dataset.count,sup=c.querySelector('sup').outerHTML;let v=0;const s=setInterval(()=>{v++;c.innerHTML=v+sup;if(v>=t)clearInterval(s)},120)});
+  io.unobserve(el)}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+io.observe(document.getElementById('bigName'));
+
+const nav=document.getElementById('nav'),links=[...document.querySelectorAll('.nav-links a')];
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>30);
+  let cur='';document.querySelectorAll('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<=200)cur=s.id});
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))});
+document.getElementById('menuBtn').onclick=()=>document.getElementById('navLinks').classList.toggle('open');
+links.forEach(a=>a.onclick=()=>document.getElementById('navLinks').classList.remove('open'));
+</script>
+</body>
+</html>
